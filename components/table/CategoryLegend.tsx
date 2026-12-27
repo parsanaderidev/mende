@@ -25,7 +25,7 @@ export function CategoryLegend({
       aria-label="Filter by element family"
       className="flex items-center sm:overflow-x-auto sm:pb-0.5 lg:pb-0"
     >
-      <div className="flex w-full flex-wrap items-center gap-0.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] p-0.5 sm:inline-flex sm:w-auto sm:flex-nowrap sm:gap-0">
+      <div className="flex w-full flex-wrap items-center gap-0.5 sm:inline-flex sm:w-auto sm:flex-nowrap sm:gap-0 sm:rounded-lg sm:border sm:border-[var(--border-default)] sm:bg-[var(--bg-subtle)] sm:p-0.5">
         <button
           type="button"
           aria-pressed={activeCategory === null}
