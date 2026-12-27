@@ -119,12 +119,6 @@ dialog.element-dialog::backdrop {
       animation: sheet-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
   }
-
-  .mobile-table-scroll {
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-x: contain;
-    scrollbar-width: thin;
-  }
 }
 
 @keyframes sheet-in {

@@ -178,15 +178,161 @@ export function PeriodicTable() {
         </div>
       )}
 
-      {/* Mobile-only scroll hint */}
-      <p className="mt-2 text-[11px] text-[var(--text-muted)] sm:hidden">
-        Scroll horizontally to explore all 18 groups →
-      </p>
+      {/* Mobile-only period-grouped grid (zero horizontal scrolling) */}
+      <div
+        className="mt-4 space-y-5 sm:hidden"
+        aria-label="Periodic table of chemical elements"
+      >
+        {[1, 2, 3, 4, 5, 6, 7].map((period) => {
+          const periodElements = ELEMENTS.filter(
+            (el) =>
+              el.period === period &&
+              el.category !== "lanthanide" &&
+              el.category !== "actinide",
+          );
 
-      {/* Periodic table grid */}
-      <div className="mobile-table-scroll -mx-4 mt-2 overflow-x-auto px-4 pb-3 sm:mx-0 sm:mt-4 sm:px-0 sm:pb-2">
+          return (
+            <section key={period}>
+              <div className="mb-2 flex items-center justify-between">
+                <h2 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                  Period {period}
+                </h2>
+                {period === 6 && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveCategory(
+                        activeCategory === "lanthanide" ? null : "lanthanide",
+                      )
+                    }
+                    className="tabular-nums text-[10.5px] text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
+                  >
+                    Includes 57–71 below
+                  </button>
+                )}
+                {period === 7 && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveCategory(
+                        activeCategory === "actinide" ? null : "actinide",
+                      )
+                    }
+                    className="tabular-nums text-[10.5px] text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
+                  >
+                    Includes 89–103 below
+                  </button>
+                )}
+              </div>
+
+              <div className="grid grid-cols-6 gap-1.5">
+                {periodElements.map((element) => {
+                  const isMatch = matchingSet.has(element.number);
+                  const dimmed = hasFilter && !isMatch;
+                  const isSelected = selectedNumber === element.number;
+                  const isHighlighted =
+                    hasQuery && isMatch && matchingElements.length <= 8;
+
+                  return (
+                    <button
+                      key={element.number}
+                      type="button"
+                      onClick={() => handleSelect(element)}
+                      aria-label={`${element.name}, atomic number ${element.number}`}
+                      aria-pressed={isSelected}
+                      className={[
+                        "flex aspect-[1/1.1] w-full min-w-0 flex-col justify-between overflow-hidden rounded-[6px] border px-1.5 py-1.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]",
+                        isSelected || isHighlighted
+                          ? "border-[var(--text-primary)] bg-[var(--bg-hover)]"
+                          : dimmed
+                            ? "border-[var(--border-default)] bg-[var(--bg-page)] opacity-[0.18]"
+                            : "border-[var(--border-default)] bg-[var(--bg-surface)] active:bg-[var(--bg-hover)]",
+                      ].join(" ")}
+                    >
+                      <span className="tabular-nums text-[9px] leading-none text-[var(--text-muted)]">
+                        {element.number}
+                      </span>
+                      <span className="text-[15px] font-semibold leading-none tracking-[-0.025em] text-[var(--text-primary)]">
+                        {element.symbol}
+                      </span>
+                      <span className="w-full truncate text-[8px] leading-tight text-[var(--text-muted)]">
+                        {element.name}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+
+        {/* Mobile lanthanides & actinides series */}
+        {(
+          [
+            {
+              key: "lanthanide",
+              title: "Lanthanides · 57–71",
+              items: ELEMENTS.filter((el) => el.category === "lanthanide"),
+            },
+            {
+              key: "actinide",
+              title: "Actinides · 89–103",
+              items: ELEMENTS.filter((el) => el.category === "actinide"),
+            },
+          ] as const
+        ).map((series) => (
+          <section key={series.key}>
+            <div className="mb-2 flex items-center justify-between">
+              <h2 className="tabular-nums text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                {series.title}
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-6 gap-1.5">
+              {series.items.map((element) => {
+                const isMatch = matchingSet.has(element.number);
+                const dimmed = hasFilter && !isMatch;
+                const isSelected = selectedNumber === element.number;
+                const isHighlighted =
+                  hasQuery && isMatch && matchingElements.length <= 8;
+
+                return (
+                  <button
+                    key={element.number}
+                    type="button"
+                    onClick={() => handleSelect(element)}
+                    aria-label={`${element.name}, atomic number ${element.number}`}
+                    aria-pressed={isSelected}
+                    className={[
+                      "flex aspect-[1/1.1] w-full min-w-0 flex-col justify-between overflow-hidden rounded-[6px] border px-1.5 py-1.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]",
+                      isSelected || isHighlighted
+                        ? "border-[var(--text-primary)] bg-[var(--bg-hover)]"
+                        : dimmed
+                          ? "border-[var(--border-default)] bg-[var(--bg-page)] opacity-[0.18]"
+                          : "border-[var(--border-default)] bg-[var(--bg-surface)] active:bg-[var(--bg-hover)]",
+                    ].join(" ")}
+                  >
+                    <span className="tabular-nums text-[9px] leading-none text-[var(--text-muted)]">
+                      {element.number}
+                    </span>
+                    <span className="text-[15px] font-semibold leading-none tracking-[-0.025em] text-[var(--text-primary)]">
+                      {element.symbol}
+                    </span>
+                    <span className="w-full truncate text-[8px] leading-tight text-[var(--text-muted)]">
+                      {element.name}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      {/* Desktop periodic table grid (unchanged) */}
+      <div className="mt-4 hidden overflow-x-auto pb-2 sm:block">
         <div
-          className="periodic-grid min-w-[1020px] sm:min-w-[940px]"
+          className="periodic-grid min-w-[940px]"
           role="grid"
           aria-label="Periodic table of chemical elements"
         >
