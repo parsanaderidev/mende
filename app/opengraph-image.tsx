@@ -8,12 +8,12 @@ export const size = {
 export const contentType = "image/png";
 
 const MOTIF_TILES = [
-  { number: "1", symbol: "H", name: "Hydrogen", accent: "#22c55e" },
-  { number: "6", symbol: "C", name: "Carbon", accent: "#22c55e" },
-  { number: "8", symbol: "O", name: "Oxygen", accent: "#22c55e" },
-  { number: "26", symbol: "Fe", name: "Iron", accent: "#3b82f6" },
-  { number: "79", symbol: "Au", name: "Gold", accent: "#3b82f6" },
-  { number: "101", symbol: "Md", name: "Mendelevium", accent: "#a855f7" },
+  { number: "1", symbol: "H", name: "Hydrogen" },
+  { number: "6", symbol: "C", name: "Carbon" },
+  { number: "8", symbol: "O", name: "Oxygen" },
+  { number: "26", symbol: "Fe", name: "Iron" },
+  { number: "79", symbol: "Au", name: "Gold" },
+  { number: "101", symbol: "Md", name: "Mendelevium" },
 ];
 
 export default function OpenGraphImage() {
@@ -39,7 +39,7 @@ export default function OpenGraphImage() {
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            border: "1px solid #262626",
+            border: "1px solid #242424",
             backgroundColor: "#111111",
             borderRadius: "20px",
             padding: "56px 72px",
@@ -117,17 +117,15 @@ export default function OpenGraphImage() {
                   width: "92px",
                   height: "100px",
                   padding: "10px 12px",
-                  borderRadius: "10px",
+                  borderRadius: "8px",
                   border: "1px solid #262626",
-                  borderTop: `2px solid ${tile.accent}`,
-                  backgroundColor: "#161616",
+                  backgroundColor: "#141414",
                 }}
               >
                 <span
                   style={{
-                    fontSize: "13px",
+                    fontSize: "12px",
                     color: "#737373",
-                    fontFamily: "monospace",
                   }}
                 >
                   {tile.number}
@@ -138,14 +136,15 @@ export default function OpenGraphImage() {
                     fontWeight: 600,
                     color: "#ededed",
                     lineHeight: 1,
+                    letterSpacing: "-0.02em",
                   }}
                 >
                   {tile.symbol}
                 </span>
                 <span
                   style={{
-                    fontSize: "11px",
-                    color: "#a3a3a3",
+                    fontSize: "10.5px",
+                    color: "#737373",
                   }}
                 >
                   {tile.name}

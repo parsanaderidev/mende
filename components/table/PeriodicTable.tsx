@@ -17,11 +17,13 @@ export function PeriodicTable() {
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   const selectedElement = useMemo(
-    () => (selectedNumber !== null ? getElementByNumber(selectedNumber) ?? null : null),
+    () =>
+      selectedNumber !== null
+        ? (getElementByNumber(selectedNumber) ?? null)
+        : null,
     [selectedNumber],
   );
 
-  // Keyboard shortcut: "/" focuses search when not inside an input/dialog
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (
@@ -71,10 +73,10 @@ export function PeriodicTable() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-6 sm:px-6 sm:py-8">
-      {/* Compact toolbar */}
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="relative w-full max-w-xs">
+    <div className="mx-auto w-full max-w-[1320px] flex-1 px-4 py-6 sm:px-6 sm:py-8">
+      {/* Compact monochrome toolbar */}
+      <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+        <div className="relative w-full xl:max-w-[260px]">
           <Search
             className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]"
             strokeWidth={1.75}
@@ -86,9 +88,9 @@ export function PeriodicTable() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleSearchKeyDown}
-            placeholder="Search name, symbol, or number..."
+            placeholder="Search elements..."
             aria-label="Search elements by name, symbol, or atomic number"
-            className="h-8 w-full rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] pl-8 pr-14 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors hover:border-[var(--border-hover)] focus:border-[var(--accent)] focus:outline-none"
+            className="h-8 w-full rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] pl-8 pr-12 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors hover:border-[var(--border-hover)] focus:border-[var(--text-primary)] focus:outline-none"
           />
           {hasQuery ? (
             <button
@@ -102,7 +104,7 @@ export function PeriodicTable() {
           ) : (
             <kbd
               aria-hidden="true"
-              className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-[var(--border-default)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] leading-none text-[var(--text-muted)]"
+              className="tabular-nums pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-[var(--border-default)] bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10px] font-medium leading-none text-[var(--text-muted)]"
             >
               /
             </kbd>
@@ -115,25 +117,23 @@ export function PeriodicTable() {
         />
       </div>
 
-      {/* Subtle status line when filtering */}
-      <div className="mt-3 flex h-5 items-center justify-between text-[11px] text-[var(--text-muted)]">
+      {/* Subtle status row */}
+      <div className="mt-3.5 flex h-5 items-center justify-between text-[11px] text-[var(--text-muted)]">
         <p aria-live="polite">
           {hasFilter ? (
             <>
-              Showing{" "}
-              <span className="font-mono font-medium text-[var(--text-primary)]">
+              <span className="tabular-nums font-medium text-[var(--text-primary)]">
                 {matchingElements.length}
               </span>{" "}
               of 118 elements
               {hasQuery && matchingElements.length > 0 && (
                 <span className="ml-2 hidden sm:inline">
-                  · Press <kbd className="font-mono">Enter</kbd> to open{" "}
-                  {matchingElements[0].name}
+                  · Enter opens {matchingElements[0].name}
                 </span>
               )}
             </>
           ) : (
-            "Select any element to inspect its atomic properties."
+            "118 elements · Select any tile to inspect properties"
           )}
         </p>
 
@@ -146,12 +146,12 @@ export function PeriodicTable() {
             }}
             className="font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
           >
-            Reset filters
+            Reset
           </button>
         )}
       </div>
 
-      {/* Empty state banner */}
+      {/* Empty state */}
       {hasFilter && matchingElements.length === 0 && (
         <div className="mt-3 flex items-center justify-between rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] px-4 py-3 text-xs text-[var(--text-secondary)]">
           <span>
@@ -178,10 +178,10 @@ export function PeriodicTable() {
         </div>
       )}
 
-      {/* Periodic table grid (horizontally scrollable on small screens) */}
-      <div className="mt-3 -mx-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+      {/* Periodic table grid */}
+      <div className="-mx-4 mt-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
         <div
-          className="periodic-grid min-w-[920px]"
+          className="periodic-grid min-w-[940px]"
           role="grid"
           aria-label="Periodic table of chemical elements"
         >
@@ -195,10 +195,15 @@ export function PeriodicTable() {
             }
             style={{ gridColumn: 3, gridRow: 6 }}
             aria-label="Highlight lanthanides, elements 57 to 71"
-            className="flex aspect-[1/1.08] w-full flex-col items-center justify-center rounded-[6px] border border-dashed border-[var(--border-hover)] bg-[var(--bg-subtle)] p-1 text-center font-mono text-[9.5px] leading-tight text-[var(--text-muted)] transition-colors hover:border-[var(--cat-lanthanide)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
+            className={[
+              "tabular-nums flex aspect-[1/1.04] w-full flex-col items-center justify-center rounded-[6px] border border-dashed p-1 text-center text-[9.5px] leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]",
+              activeCategory === "lanthanide"
+                ? "border-[var(--text-primary)] bg-[var(--bg-hover)] text-[var(--text-primary)]"
+                : "border-[var(--border-hover)] bg-[var(--bg-subtle)] text-[var(--text-muted)] hover:border-[var(--text-secondary)] hover:text-[var(--text-primary)]",
+            ].join(" ")}
           >
             <span>57–71</span>
-            <span className="mt-0.5 font-sans text-[8px] uppercase tracking-wider">
+            <span className="mt-0.5 text-[8px] font-medium uppercase tracking-wider">
               La–Lu
             </span>
           </button>
@@ -212,24 +217,29 @@ export function PeriodicTable() {
             }
             style={{ gridColumn: 3, gridRow: 7 }}
             aria-label="Highlight actinides, elements 89 to 103"
-            className="flex aspect-[1/1.08] w-full flex-col items-center justify-center rounded-[6px] border border-dashed border-[var(--border-hover)] bg-[var(--bg-subtle)] p-1 text-center font-mono text-[9.5px] leading-tight text-[var(--text-muted)] transition-colors hover:border-[var(--cat-actinide)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
+            className={[
+              "tabular-nums flex aspect-[1/1.04] w-full flex-col items-center justify-center rounded-[6px] border border-dashed p-1 text-center text-[9.5px] leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]",
+              activeCategory === "actinide"
+                ? "border-[var(--text-primary)] bg-[var(--bg-hover)] text-[var(--text-primary)]"
+                : "border-[var(--border-hover)] bg-[var(--bg-subtle)] text-[var(--text-muted)] hover:border-[var(--text-secondary)] hover:text-[var(--text-primary)]",
+            ].join(" ")}
           >
             <span>89–103</span>
-            <span className="mt-0.5 font-sans text-[8px] uppercase tracking-wider">
+            <span className="mt-0.5 text-[8px] font-medium uppercase tracking-wider">
               Ac–Lr
             </span>
           </button>
 
-          {/* Subtle row labels for lanthanides and actinides */}
+          {/* Subtle row labels */}
           <div
             style={{ gridColumn: "1 / 3", gridRow: 9 }}
-            className="flex items-center justify-end pr-2 text-[10px] font-medium uppercase tracking-wider text-[var(--text-muted)]"
+            className="flex items-center justify-end pr-2.5 text-[9.5px] font-medium uppercase tracking-[0.06em] text-[var(--text-muted)]"
           >
             Lanthanides
           </div>
           <div
             style={{ gridColumn: "1 / 3", gridRow: 10 }}
-            className="flex items-center justify-end pr-2 text-[10px] font-medium uppercase tracking-wider text-[var(--text-muted)]"
+            className="flex items-center justify-end pr-2.5 text-[9.5px] font-medium uppercase tracking-[0.06em] text-[var(--text-muted)]"
           >
             Actinides
           </div>
@@ -240,6 +250,7 @@ export function PeriodicTable() {
               <ElementTile
                 key={element.number}
                 element={element}
+                selected={selectedNumber === element.number}
                 dimmed={hasFilter && !isMatch}
                 highlighted={hasQuery && isMatch && matchingElements.length <= 8}
                 onSelect={handleSelect}

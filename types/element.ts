@@ -46,5 +46,4 @@ export interface CategoryMeta {
   id: ElementCategory;
   label: string;
   shortLabel: string;
-  colorVar: string;
 }

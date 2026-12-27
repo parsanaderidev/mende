@@ -8,66 +8,16 @@ import type {
 export const ELEMENTS: ChemicalElement[] = elementsData as ChemicalElement[];
 
 export const CATEGORIES: CategoryMeta[] = [
-  {
-    id: "alkali-metal",
-    label: "Alkali metal",
-    shortLabel: "Alkali",
-    colorVar: "var(--cat-alkali)",
-  },
-  {
-    id: "alkaline-earth",
-    label: "Alkaline earth",
-    shortLabel: "Alk. earth",
-    colorVar: "var(--cat-alkaline)",
-  },
-  {
-    id: "transition-metal",
-    label: "Transition metal",
-    shortLabel: "Transition",
-    colorVar: "var(--cat-transition)",
-  },
-  {
-    id: "post-transition",
-    label: "Post-transition",
-    shortLabel: "Post-trans.",
-    colorVar: "var(--cat-post-transition)",
-  },
-  {
-    id: "metalloid",
-    label: "Metalloid",
-    shortLabel: "Metalloid",
-    colorVar: "var(--cat-metalloid)",
-  },
-  {
-    id: "nonmetal",
-    label: "Reactive nonmetal",
-    shortLabel: "Nonmetal",
-    colorVar: "var(--cat-nonmetal)",
-  },
-  {
-    id: "noble-gas",
-    label: "Noble gas",
-    shortLabel: "Noble gas",
-    colorVar: "var(--cat-noble)",
-  },
-  {
-    id: "lanthanide",
-    label: "Lanthanide",
-    shortLabel: "Lanthanide",
-    colorVar: "var(--cat-lanthanide)",
-  },
-  {
-    id: "actinide",
-    label: "Actinide",
-    shortLabel: "Actinide",
-    colorVar: "var(--cat-actinide)",
-  },
-  {
-    id: "unknown",
-    label: "Unknown properties",
-    shortLabel: "Unknown",
-    colorVar: "var(--cat-unknown)",
-  },
+  { id: "alkali-metal", label: "Alkali metal", shortLabel: "Alkali" },
+  { id: "alkaline-earth", label: "Alkaline earth", shortLabel: "Alkaline" },
+  { id: "transition-metal", label: "Transition metal", shortLabel: "Transition" },
+  { id: "post-transition", label: "Post-transition metal", shortLabel: "Post-trans." },
+  { id: "metalloid", label: "Metalloid", shortLabel: "Metalloid" },
+  { id: "nonmetal", label: "Reactive nonmetal", shortLabel: "Nonmetal" },
+  { id: "noble-gas", label: "Noble gas", shortLabel: "Noble" },
+  { id: "lanthanide", label: "Lanthanide", shortLabel: "Lanthanide" },
+  { id: "actinide", label: "Actinide", shortLabel: "Actinide" },
+  { id: "unknown", label: "Unknown properties", shortLabel: "Unknown" },
 ];
 
 export const CATEGORY_MAP: Record<ElementCategory, CategoryMeta> =

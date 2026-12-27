@@ -16,63 +16,49 @@ interface ElementModalProps {
   onNavigate: (number: number) => void;
 }
 
-function Metric({
+function Stat({
   label,
   value,
-  sub,
-  mono = true,
+  meta,
 }: {
   label: string;
   value: string;
-  sub?: string | null;
-  mono?: boolean;
+  meta?: string | null;
 }) {
   return (
-    <div className="rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] px-3 py-2">
-      <dt className="text-[10px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
+    <div className="min-w-0 py-3.5 sm:px-4 sm:first:pl-0 sm:last:pr-0">
+      <dt className="text-[11px] font-normal text-[var(--text-muted)]">
         {label}
       </dt>
-      <dd
-        className={[
-          "mt-0.5 text-sm font-medium text-[var(--text-primary)]",
-          mono ? "font-mono" : "",
-        ].join(" ")}
-      >
+      <dd className="tabular-nums mt-1 text-[15px] font-semibold tracking-[-0.015em] text-[var(--text-primary)]">
         {value}
       </dd>
-      {sub && (
-        <dd className="mt-0.5 font-mono text-[10px] text-[var(--text-muted)]">
-          {sub}
+      {meta && (
+        <dd className="mt-0.5 text-[10.5px] text-[var(--text-muted)]">
+          {meta}
         </dd>
       )}
     </div>
   );
 }
 
-function PropertyRow({
+function Row({
   label,
   value,
-  note,
-  mono = false,
+  secondary,
 }: {
   label: string;
   value: string;
-  note?: string | null;
-  mono?: boolean;
+  secondary?: string | null;
 }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 py-2 text-xs">
+    <div className="flex items-baseline justify-between gap-4 py-2.5 text-[12.5px]">
       <dt className="shrink-0 text-[var(--text-muted)]">{label}</dt>
-      <dd
-        className={[
-          "text-right text-[var(--text-primary)]",
-          mono ? "font-mono" : "",
-        ].join(" ")}
-      >
+      <dd className="tabular-nums min-w-0 text-right font-medium text-[var(--text-primary)]">
         <span>{value}</span>
-        {note && (
-          <span className="ml-1.5 text-[11px] text-[var(--text-muted)]">
-            {note}
+        {secondary && (
+          <span className="ml-2 font-normal text-[var(--text-muted)]">
+            {secondary}
           </span>
         )}
       </dd>
@@ -152,35 +138,34 @@ export function ElementModal({
       onClose={onClose}
       onClick={handleBackdropClick}
       aria-labelledby="element-modal-title"
-      className="element-dialog m-auto max-h-[88dvh] w-[calc(100%-2rem)] max-w-xl overflow-hidden rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-0 text-[var(--text-primary)] shadow-2xl"
+      className="element-dialog m-auto max-h-[88dvh] w-[calc(100%-2rem)] max-w-[600px] overflow-hidden rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-0 text-[var(--text-primary)] shadow-2xl"
     >
       <div className="flex max-h-[88dvh] flex-col">
-        {/* Top bar */}
-        <div
-          className="flex items-center justify-between border-b border-[var(--border-default)] border-t-[3px] px-5 py-3"
-          style={{ borderTopColor: category.colorVar }}
-        >
-          <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
-            <span className="font-mono">#{element.number}</span>
-            <span aria-hidden="true">·</span>
-            <span>{category.label}</span>
-            {predicted && (
-              <span className="rounded border border-[var(--border-default)] bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10px] text-[var(--text-secondary)]">
-                predicted {predicted.shortLabel.toLowerCase()}
-              </span>
-            )}
+        {/* Subtle top navigation bar */}
+        <div className="flex h-12 shrink-0 items-center justify-between border-b border-[var(--border-default)] px-6">
+          <div className="flex items-center gap-2 text-[11.5px] text-[var(--text-muted)]">
+            <span className="tabular-nums font-medium text-[var(--text-secondary)]">
+              Element {element.number}
+            </span>
+            <span aria-hidden="true" className="text-[var(--border-hover)]">
+              /
+            </span>
+            <span>
+              {category.label}
+              {predicted ? ` (predicted ${predicted.shortLabel.toLowerCase()})` : ""}
+            </span>
           </div>
 
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-0.5">
             <button
               type="button"
               disabled={element.number <= 1}
               onClick={() => onNavigate(element.number - 1)}
               aria-label="Previous element"
               title="Previous element (←)"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border-default)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-hover)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] disabled:pointer-events-none disabled:opacity-35"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] disabled:pointer-events-none disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
             >
-              <ChevronLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <ChevronLeft className="h-4 w-4" strokeWidth={1.75} />
             </button>
             <button
               type="button"
@@ -188,211 +173,202 @@ export function ElementModal({
               onClick={() => onNavigate(element.number + 1)}
               aria-label="Next element"
               title="Next element (→)"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border-default)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-hover)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] disabled:pointer-events-none disabled:opacity-35"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] disabled:pointer-events-none disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
             >
-              <ChevronRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
             </button>
+            <span
+              aria-hidden="true"
+              className="mx-1.5 h-3.5 w-px bg-[var(--border-default)]"
+            />
             <button
               type="button"
               onClick={onClose}
               aria-label="Close element details"
               title="Close (Esc)"
-              className="ml-1 inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border-default)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-hover)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
             >
-              <X className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <X className="h-4 w-4" strokeWidth={1.75} />
             </button>
           </div>
         </div>
 
-        {/* Scrollable body */}
-        <div className="overflow-y-auto px-5 py-5">
-          {/* Header identity */}
-          <div className="flex items-start gap-4">
-            <div
-              className="flex h-20 w-20 shrink-0 flex-col justify-between rounded-xl border border-[var(--border-default)] border-t-2 bg-[var(--bg-subtle)] p-2.5"
-              style={{ borderTopColor: category.colorVar }}
-            >
-              <span className="font-mono text-[11px] leading-none text-[var(--text-muted)]">
+        {/* Scrollable editorial specimen body */}
+        <div className="overflow-y-auto px-6 py-6">
+          {/* Identity anchor */}
+          <div className="flex items-start gap-5">
+            <div className="flex h-[84px] w-[84px] shrink-0 flex-col justify-between rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] p-2.5">
+              <span className="tabular-nums text-[10.5px] leading-none text-[var(--text-muted)]">
                 {element.number}
               </span>
-              <span className="text-3xl font-semibold leading-none tracking-tight text-[var(--text-primary)]">
+              <span className="text-[36px] font-semibold leading-none tracking-[-0.04em] text-[var(--text-primary)]">
                 {element.symbol}
               </span>
-              <span className="font-mono text-[9.5px] leading-none text-[var(--text-muted)]">
+              <span className="tabular-nums text-[9.5px] leading-none text-[var(--text-muted)]">
                 {formatAtomicMass(element.atomicMass)}
               </span>
             </div>
 
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 pt-0.5">
               <h2
                 id="element-modal-title"
-                className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
+                className="text-[28px] font-semibold leading-tight tracking-[-0.03em] text-[var(--text-primary)]"
               >
                 {element.name}
               </h2>
               {element.summary && (
-                <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                <p className="mt-2 text-[12.5px] leading-relaxed text-[var(--text-secondary)]">
                   {element.summary}
                 </p>
               )}
             </div>
           </div>
 
-          {/* Core metrics */}
-          <dl className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            <Metric
+          {/* Flat 4-column summary strip */}
+          <dl className="mt-6 grid grid-cols-2 divide-y divide-[var(--border-default)] border-y border-[var(--border-default)] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+            <Stat
               label="Atomic mass"
               value={formatAtomicMass(element.atomicMass)}
-              sub={
+              meta={
                 element.atomicMass !== null &&
                 Number.isInteger(element.atomicMass)
                   ? "Most stable isotope"
                   : "u (Da)"
               }
             />
-            <Metric
+            <Stat
               label="Position"
               value={`P${element.period} · G${element.group ?? "—"}`}
-              sub={
-                element.block
-                  ? `${element.block}-block`
-                  : "Unknown block"
-              }
+              meta={element.block ? `${element.block}-block` : "Unknown block"}
             />
-            <Metric
+            <Stat
               label="State (STP)"
               value={element.phase ?? "Unknown"}
-              mono={false}
             />
-            <Metric
+            <Stat
               label="p⁺ / e⁻ / n⁰"
               value={`${element.number} / ${element.number} / ${neutrons.estimated ? "~" : ""}${neutrons.value}`}
-              sub={neutrons.estimated ? "Est. from mass" : null}
+              meta={neutrons.estimated ? "Est. from mass" : null}
             />
           </dl>
 
           {/* Electron configuration */}
-          <section className="mt-5">
-            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-              Electronic Structure
+          <section className="mt-6">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+              Electronic structure
             </h3>
-            <dl className="mt-1.5 divide-y divide-[var(--border-default)] rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] px-3">
-              <PropertyRow
+            <dl className="mt-1 divide-y divide-[var(--border-default)] border-b border-[var(--border-default)]">
+              <Row
                 label="Shorthand"
                 value={element.electronConfigurationSemantic ?? "Unknown"}
-                mono
               />
-              <PropertyRow
-                label="Configuration"
+              <Row
+                label="Full configuration"
                 value={element.electronConfiguration ?? "Unknown"}
-                mono
               />
-              <PropertyRow
+              <Row
                 label="Shells"
                 value={
                   element.shells.length > 0
                     ? element.shells.join(" · ")
                     : "Unknown"
                 }
-                mono
               />
             </dl>
           </section>
 
           {/* Physical & chemical properties */}
-          <section className="mt-5">
-            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-              Physical &amp; Chemical Properties
+          <section className="mt-6">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+              Properties
             </h3>
-            <dl className="mt-1.5 divide-y divide-[var(--border-default)] rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] px-3">
-              <PropertyRow
+            <dl className="mt-1 divide-y divide-[var(--border-default)] border-b border-[var(--border-default)]">
+              <Row
                 label="Melting point"
                 value={melt.primary}
-                note={melt.secondary}
-                mono
+                secondary={melt.secondary}
               />
-              <PropertyRow
+              <Row
                 label="Boiling point"
                 value={boil.primary}
-                note={boil.secondary}
-                mono
+                secondary={boil.secondary}
               />
-              <PropertyRow label="Density" value={densityValue} mono />
-              <PropertyRow
+              <Row label="Density" value={densityValue} />
+              <Row
                 label="Electronegativity"
                 value={
                   element.electronegativity !== null
                     ? String(element.electronegativity)
                     : "N/A"
                 }
-                note={element.electronegativity !== null ? "Pauling" : null}
-                mono
+                secondary={
+                  element.electronegativity !== null ? "Pauling" : null
+                }
               />
-              <PropertyRow
+              <Row
                 label="1st ionization energy"
                 value={
                   element.ionizationEnergy !== null
                     ? `${element.ionizationEnergy} kJ/mol`
                     : "Unknown"
                 }
-                mono
               />
-              <PropertyRow
+              <Row
                 label="Electron affinity"
                 value={
                   element.electronAffinity !== null
                     ? `${element.electronAffinity} kJ/mol`
                     : "Unknown"
                 }
-                mono
               />
-              <PropertyRow
+              <Row
                 label="Molar heat"
                 value={
                   element.molarHeat !== null
                     ? `${element.molarHeat} J/(mol·K)`
                     : "Unknown"
                 }
-                mono
               />
             </dl>
           </section>
 
           {/* Discovery */}
-          <section className="mt-5">
-            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-              Discovery &amp; Appearance
+          <section className="mt-6">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+              Discovery &amp; appearance
             </h3>
-            <dl className="mt-1.5 divide-y divide-[var(--border-default)] rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] px-3">
-              <PropertyRow
+            <dl className="mt-1 divide-y divide-[var(--border-default)]">
+              <Row
                 label="Discovered by"
                 value={element.discoveredBy ?? "Unknown"}
               />
-              <PropertyRow
+              <Row
                 label="Named by"
                 value={element.namedBy ?? "Not recorded"}
               />
-              <PropertyRow
+              <Row
                 label="Appearance"
                 value={element.appearance ?? "Unknown"}
               />
             </dl>
           </section>
-
-          {element.source && (
-            <div className="mt-4 flex justify-end">
-              <a
-                href={element.source}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
-              >
-                <span>Reference on Wikipedia</span>
-                <ArrowUpRight className="h-3 w-3" strokeWidth={1.75} />
-              </a>
-            </div>
-          )}
         </div>
+
+        {/* Footer line */}
+        {element.source && (
+          <div className="flex shrink-0 items-center justify-between border-t border-[var(--border-default)] px-6 py-3 text-[11px] text-[var(--text-muted)]">
+            <span>Use ← and → keys to navigate</span>
+            <a
+              href={element.source}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="inline-flex items-center gap-1 font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+            >
+              <span>Wikipedia</span>
+              <ArrowUpRight className="h-3 w-3" strokeWidth={1.75} />
+            </a>
+          </div>
+        )}
       </div>
     </dialog>
   );

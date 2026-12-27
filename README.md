@@ -38,7 +38,7 @@ All 118 elements and their scientific properties are bundled locally — no exte
 - **UI:** React 19, TypeScript, Tailwind CSS v4
 - **Icons:** Lucide React
 - **Package manager:** Bun
-- **Fonts:** Plus Jakarta Sans & JetBrains Mono (via `next/font/google`)
+- **Fonts:** Plus Jakarta Sans (via `next/font/google`)
 
 ## Getting Started
 

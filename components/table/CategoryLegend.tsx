@@ -14,45 +14,46 @@ export function CategoryLegend({
     <div
       role="group"
       aria-label="Filter by element family"
-      className="flex flex-wrap items-center gap-1.5"
+      className="flex items-center overflow-x-auto pb-0.5 lg:pb-0"
     >
-      {CATEGORIES.map((category) => {
-        const isActive = activeCategory === category.id;
-        return (
-          <button
-            key={category.id}
-            type="button"
-            aria-pressed={isActive}
-            onClick={() =>
-              onSelectCategory(isActive ? null : category.id)
-            }
-            className={[
-              "inline-flex h-7 items-center gap-1.5 rounded-md border px-2 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]",
-              isActive
-                ? "border-[var(--border-hover)] bg-[var(--bg-hover)] text-[var(--text-primary)]"
-                : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]",
-              activeCategory && !isActive ? "opacity-55" : "",
-            ].join(" ")}
-          >
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 shrink-0 rounded-[2px]"
-              style={{ backgroundColor: category.colorVar }}
-            />
-            <span>{category.shortLabel}</span>
-          </button>
-        );
-      })}
-
-      {activeCategory && (
+      <div className="inline-flex items-center rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] p-0.5">
         <button
           type="button"
+          aria-pressed={activeCategory === null}
           onClick={() => onSelectCategory(null)}
-          className="inline-flex h-7 items-center rounded-md px-2 text-[11px] font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
+          className={[
+            "inline-flex h-7 shrink-0 items-center rounded-[5px] px-2.5 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]",
+            activeCategory === null
+              ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-[var(--border-default)]"
+              : "text-[var(--text-muted)] hover:text-[var(--text-primary)]",
+          ].join(" ")}
         >
-          Clear
+          All
         </button>
-      )}
+
+        {CATEGORIES.map((category) => {
+          const isActive = activeCategory === category.id;
+          return (
+            <button
+              key={category.id}
+              type="button"
+              aria-pressed={isActive}
+              title={category.label}
+              onClick={() =>
+                onSelectCategory(isActive ? null : category.id)
+              }
+              className={[
+                "inline-flex h-7 shrink-0 items-center rounded-[5px] px-2 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]",
+                isActive
+                  ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-[var(--border-default)]"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]",
+              ].join(" ")}
+            >
+              {category.shortLabel}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

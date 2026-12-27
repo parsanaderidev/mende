@@ -5,6 +5,7 @@ interface ElementTileProps {
   element: ChemicalElement;
   dimmed: boolean;
   highlighted: boolean;
+  selected: boolean;
   onSelect: (element: ChemicalElement) => void;
 }
 
@@ -12,6 +13,7 @@ export function ElementTile({
   element,
   dimmed,
   highlighted,
+  selected,
   onSelect,
 }: ElementTileProps) {
   const category = CATEGORY_MAP[element.category];
@@ -23,29 +25,30 @@ export function ElementTile({
       style={{
         gridColumn: element.xpos,
         gridRow: element.ypos,
-        borderTopColor: dimmed ? undefined : category.colorVar,
       }}
       data-symbol={element.symbol}
       aria-label={`${element.name}, atomic number ${element.number}, ${category.label}`}
+      aria-pressed={selected}
       className={[
-        "group relative flex aspect-[1/1.08] w-full min-w-0 flex-col justify-between overflow-hidden rounded-[6px] border border-[var(--border-default)] border-t-2 bg-[var(--bg-surface)] p-1.5 text-left transition-all duration-150 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] sm:p-1.5",
-        dimmed
-          ? "opacity-20 border-t-[var(--border-default)] hover:opacity-60"
-          : "hover:z-10 hover:-translate-y-px hover:border-[var(--border-hover)] hover:bg-[var(--bg-hover)] hover:shadow-xs",
-        highlighted
-          ? "ring-1 ring-[var(--accent)] border-[var(--accent)] bg-[var(--accent-subtle)]"
-          : "",
+        "group relative flex aspect-[1/1.04] w-full min-w-0 flex-col justify-between overflow-hidden rounded-[6px] border px-2 py-1.5 text-left transition-all duration-150 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]",
+        selected
+          ? "z-10 border-[var(--text-primary)] bg-[var(--bg-hover)]"
+          : highlighted
+            ? "z-10 border-[var(--text-primary)] bg-[var(--bg-hover)]"
+            : dimmed
+              ? "border-[var(--border-default)] bg-[var(--bg-page)] opacity-[0.18] hover:opacity-55"
+              : "border-[var(--border-default)] bg-[var(--bg-surface)] hover:z-10 hover:border-[var(--border-hover)] hover:bg-[var(--bg-hover)]",
       ].join(" ")}
     >
-      <span className="font-mono text-[9px] leading-none text-[var(--text-muted)] sm:text-[10px]">
+      <span className="tabular-nums text-[9.5px] font-normal leading-none text-[var(--text-muted)] transition-colors group-hover:text-[var(--text-secondary)]">
         {element.number}
       </span>
 
-      <span className="my-0.5 text-[15px] font-semibold leading-none tracking-tight text-[var(--text-primary)] sm:text-[17px]">
+      <span className="text-[17px] font-semibold leading-none tracking-[-0.025em] text-[var(--text-primary)] sm:text-[18px]">
         {element.symbol}
       </span>
 
-      <span className="w-full truncate text-[8.5px] leading-tight text-[var(--text-secondary)] sm:text-[9px]">
+      <span className="w-full truncate text-[8.5px] font-normal leading-tight text-[var(--text-muted)] transition-colors group-hover:text-[var(--text-secondary)]">
         {element.name}
       </span>
     </button>
