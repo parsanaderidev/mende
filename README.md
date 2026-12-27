@@ -13,6 +13,10 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
 </p>
 
+<p align="center">
+  <img src="./public/og-image.png" alt="Mende — Interactive periodic table of 118 chemical elements" width="100%" />
+</p>
+
 ---
 
 ## Overview
