@@ -140,9 +140,17 @@ export function ElementModal({
       aria-labelledby="element-modal-title"
       className="element-dialog m-auto max-h-[88dvh] w-[calc(100%-2rem)] max-w-[600px] overflow-hidden rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-0 text-[var(--text-primary)] shadow-2xl"
     >
-      <div className="flex max-h-[88dvh] flex-col">
+      <div className="flex h-full max-h-[80dvh] flex-col sm:h-auto sm:max-h-[88dvh]">
+        {/* Mobile-only sheet handle */}
+        <div
+          aria-hidden="true"
+          className="flex shrink-0 justify-center pt-2.5 pb-1 sm:hidden"
+        >
+          <span className="h-1 w-9 rounded-full bg-[var(--border-hover)]" />
+        </div>
+
         {/* Subtle top navigation bar */}
-        <div className="flex h-12 shrink-0 items-center justify-between border-b border-[var(--border-default)] px-6">
+        <div className="flex h-12 shrink-0 items-center justify-between border-b border-[var(--border-default)] px-4 sm:px-6">
           <div className="flex items-center gap-2 text-[11.5px] text-[var(--text-muted)]">
             <span className="tabular-nums font-medium text-[var(--text-secondary)]">
               Element {element.number}
@@ -194,17 +202,17 @@ export function ElementModal({
         </div>
 
         {/* Scrollable editorial specimen body */}
-        <div className="overflow-y-auto px-6 py-6">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-6">
           {/* Identity anchor */}
-          <div className="flex items-start gap-5">
-            <div className="flex h-[84px] w-[84px] shrink-0 flex-col justify-between rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] p-2.5">
-              <span className="tabular-nums text-[10.5px] leading-none text-[var(--text-muted)]">
+          <div className="flex items-start gap-4 sm:gap-5">
+            <div className="flex h-[72px] w-[72px] shrink-0 flex-col justify-between rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)] p-2 sm:h-[84px] sm:w-[84px] sm:p-2.5">
+              <span className="tabular-nums text-[10px] leading-none text-[var(--text-muted)] sm:text-[10.5px]">
                 {element.number}
               </span>
-              <span className="text-[36px] font-semibold leading-none tracking-[-0.04em] text-[var(--text-primary)]">
+              <span className="text-[30px] font-semibold leading-none tracking-[-0.04em] text-[var(--text-primary)] sm:text-[36px]">
                 {element.symbol}
               </span>
-              <span className="tabular-nums text-[9.5px] leading-none text-[var(--text-muted)]">
+              <span className="tabular-nums text-[9px] leading-none text-[var(--text-muted)] sm:text-[9.5px]">
                 {formatAtomicMass(element.atomicMass)}
               </span>
             </div>
@@ -212,7 +220,7 @@ export function ElementModal({
             <div className="min-w-0 flex-1 pt-0.5">
               <h2
                 id="element-modal-title"
-                className="text-[28px] font-semibold leading-tight tracking-[-0.03em] text-[var(--text-primary)]"
+                className="text-[24px] font-semibold leading-tight tracking-[-0.03em] text-[var(--text-primary)] sm:text-[28px]"
               >
                 {element.name}
               </h2>
@@ -356,8 +364,9 @@ export function ElementModal({
 
         {/* Footer line */}
         {element.source && (
-          <div className="flex shrink-0 items-center justify-between border-t border-[var(--border-default)] px-6 py-3 text-[11px] text-[var(--text-muted)]">
-            <span>Use ← and → keys to navigate</span>
+          <div className="flex shrink-0 items-center justify-between border-t border-[var(--border-default)] px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-[11px] text-[var(--text-muted)] sm:px-6 sm:pb-3">
+            <span className="hidden sm:inline">Use ← and → keys to navigate</span>
+            <span className="sm:hidden">Element {element.number} of 118</span>
             <a
               href={element.source}
               target="_blank"

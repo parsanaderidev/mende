@@ -178,10 +178,15 @@ export function PeriodicTable() {
         </div>
       )}
 
+      {/* Mobile-only scroll hint */}
+      <p className="mt-2 text-[11px] text-[var(--text-muted)] sm:hidden">
+        Scroll horizontally to explore all 18 groups →
+      </p>
+
       {/* Periodic table grid */}
-      <div className="-mx-4 mt-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+      <div className="mobile-table-scroll -mx-4 mt-2 overflow-x-auto px-4 pb-3 sm:mx-0 sm:mt-4 sm:px-0 sm:pb-2">
         <div
-          className="periodic-grid min-w-[940px]"
+          className="periodic-grid min-w-[1020px] sm:min-w-[940px]"
           role="grid"
           aria-label="Periodic table of chemical elements"
         >
