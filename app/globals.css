@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  --bg-page: light-dark(#ffffff, #0a0a0a);
+  --bg-surface: light-dark(#ffffff, #111111);
+  --bg-subtle: light-dark(#fafafa, #161616);
+  --bg-hover: light-dark(#f4f4f5, #1e1e1e);
+
+  --border-default: light-dark(#e5e5e5, #262626);
+  --border-hover: light-dark(#d4d4d4, #3a3a3a);
+
+  --text-primary: light-dark(#171717, #ededed);
+  --text-secondary: light-dark(#525252, #a3a3a3);
+  --text-muted: light-dark(#737373, #737373);
+
+  --accent: light-dark(#0070f3, #3291ff);
+  --accent-subtle: light-dark(rgba(0, 112, 243, 0.09), rgba(50, 145, 255, 0.14));
+
+  /* Restrained, harmonious category accents */
+  --cat-alkali: light-dark(#dc2626, #f87171);
+  --cat-alkaline: light-dark(#d97706, #fbbf24);
+  --cat-transition: light-dark(#2563eb, #60a5fa);
+  --cat-post-transition: light-dark(#0d9488, #2dd4bf);
+  --cat-metalloid: light-dark(#0891b2, #22d3ee);
+  --cat-nonmetal: light-dark(#16a34a, #4ade80);
+  --cat-noble: light-dark(#7c3aed, #a78bfa);
+  --cat-lanthanide: light-dark(#db2777, #f472b6);
+  --cat-actinide: light-dark(#9333ea, #c084fc);
+  --cat-unknown: light-dark(#737373, #8a8a8a);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family:
+      var(--font-sans),
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+  }
+
+  button,
+  input,
+  select,
+  textarea,
+  ::placeholder {
+    font-family: inherit;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family:
+      var(--font-mono),
+      ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      Monaco,
+      Consolas,
+      monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.periodic-grid {
+  display: grid;
+  grid-template-columns: repeat(18, minmax(0, 1fr));
+  grid-template-rows:
+    repeat(7, minmax(0, 1fr))
+    0.75rem
+    repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+/* Native dialog backdrop and entrance animation */
+dialog.element-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.element-dialog[open] {
+    animation: dialog-in 0.14s ease-out;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
